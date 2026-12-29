@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SplashStory</title>
+<title>SplashStory | PTCB study help and gaming</title>
+<meta name="description" content="Certified Pharmacy Tech (CPhT) helping future techs pass the PTCB. Also: anime and open-world games.">
+<meta name="theme-color" content="#050E1A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SplashStory">
+<meta property="og:title" content="SplashStory | PTCB study help and gaming">
+<meta property="og:description" content="Certified Pharmacy Tech (CPhT) helping future techs pass the PTCB. Also: anime and open-world games.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050E1A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='16' fill='%2300F5C4'%3ESS%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -118,12 +126,12 @@
   .avatar-ring::after {
     content: '';
     position: absolute;
-    inset: -2px;
+    inset: 0;
     border-radius: 50%;
     background: conic-gradient(var(--teal) 0deg, transparent 120deg, transparent 240deg, var(--teal) 360deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
     animation: spin 3s linear infinite;
-    z-index: -1;
-    opacity: 0.5;
   }
 
   @keyframes spin {
@@ -238,7 +246,8 @@
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
-    animation: fadeUp 0.6s ease both;
+    /* backwards, not both: a forwards fill would override the hover transform */
+    animation: fadeUp 0.6s ease backwards;
   }
 
   .link-btn::before {
@@ -268,11 +277,12 @@
 
   .link-btn:hover::after { opacity: 1; }
 
-  .link-btn:nth-child(1) { animation-delay: 0.3s; }
-  .link-btn:nth-child(2) { animation-delay: 0.38s; }
-  .link-btn:nth-child(3) { animation-delay: 0.46s; }
-  .link-btn:nth-child(4) { animation-delay: 0.54s; }
-  .link-btn:nth-child(5) { animation-delay: 0.62s; }
+  /* Section labels are children of .links too, so links sit at 2, 3, 5, 7, 8 */
+  .link-btn:nth-child(2) { animation-delay: 0.3s; }
+  .link-btn:nth-child(3) { animation-delay: 0.38s; }
+  .link-btn:nth-child(5) { animation-delay: 0.46s; }
+  .link-btn:nth-child(7) { animation-delay: 0.54s; }
+  .link-btn:nth-child(8) { animation-delay: 0.62s; }
 
   .link-icon {
     width: 40px;
@@ -375,13 +385,18 @@
     background: linear-gradient(135deg, rgba(0,245,196,0.08), var(--navy2));
   }
 
+  .link-btn.featured:hover {
+    border-color: var(--teal);
+  }
+
   .link-btn.featured::before {
     width: 4px;
   }
 
   /* Glitch effect on name */
   .name:hover {
-    animation: glitch 0.3s ease;
+    /* Keep fadeUp listed so it doesn't restart when the pointer leaves */
+    animation: fadeUp 0.6s 0.1s ease both, glitch 0.3s ease;
   }
 
   @keyframes glitch {
@@ -408,8 +423,8 @@
   <h1 class="name">SPLASH<span>STORY</span></h1>
   <p class="handle">@splashstory0</p>
   <p class="bio">
-    Anime games. Open world. No filter.<br>
-    Also a <strong>Certified Pharmacy Tech (CPhT)</strong> helping pharmacy students pass their boards.
+    <strong>Certified Pharmacy Tech (CPhT)</strong> helping future techs pass the PTCB.<br>
+    Also: anime and open-world games.
   </p>
 
   <div class="divider">
