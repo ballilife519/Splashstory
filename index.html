@@ -18,14 +18,13 @@
 
   :root {
     --teal: #00F5C4;
-    --teal-dim: rgba(0, 245, 196, 0.15);
-    --teal-glow: rgba(0, 245, 196, 0.4);
     --navy: #050E1A;
     --navy2: #0A1628;
     --navy3: #0F1F38;
     --white: #F0F8FF;
-    --muted: rgba(240, 248, 255, 0.65);
+    --muted: rgba(240, 248, 255, 0.7);
     --border: rgba(0, 245, 196, 0.18);
+    color-scheme: dark;
   }
 
   html, body {
@@ -33,131 +32,70 @@
     background: var(--navy);
     color: var(--white);
     font-family: 'Rajdhani', sans-serif;
-    overflow-x: hidden;
   }
 
-  /* Animated grid background */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,245,196,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,245,196,0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Ambient glow blobs */
-  body::after {
-    content: '';
-    position: fixed;
-    top: -20%;
-    left: -20%;
-    width: 60%;
-    height: 60%;
-    background: radial-gradient(circle, rgba(0,245,196,0.06) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-    animation: drift 8s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift {
-    from { transform: translate(0, 0); }
-    to { transform: translate(40px, 30px); }
-  }
+  ::selection { background: var(--teal); color: var(--navy); }
 
   .page {
-    position: relative;
-    z-index: 1;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 20px 60px;
+    padding: 40px 20px 48px;
     max-width: 480px;
     margin: 0 auto;
+    animation: arrive 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
-  /* Avatar */
-  .avatar-wrap {
-    position: relative;
-    margin-bottom: 20px;
-    animation: fadeUp 0.6s ease both;
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(16px); }
   }
 
-  .avatar-ring {
-    width: 96px;
-    height: 96px;
+  /* Swap the initials for an <img> when there is a photo or channel avatar */
+  .avatar {
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     background: var(--navy3);
-    border: 2px solid var(--teal);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Orbitron', monospace;
-    font-size: 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
     font-weight: 900;
     color: var(--teal);
-    text-shadow: 0 0 20px var(--teal-glow);
-    box-shadow: 0 0 30px var(--teal-glow), inset 0 0 20px rgba(0,245,196,0.05);
-    position: relative;
-    overflow: hidden;
+    margin-bottom: 16px;
   }
 
-  .avatar-ring::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(var(--teal) 0deg, transparent 120deg, transparent 240deg, var(--teal) 360deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-    animation: spin 3s linear infinite;
-  }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* Name */
   .name {
-    font-family: 'Orbitron', monospace;
+    max-width: 100%;
+    font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: clamp(22px, 6vw, 30px);
-    letter-spacing: 0.08em;
-    color: var(--white);
+    font-size: clamp(1.375rem, 6vw, 1.875rem);
+    letter-spacing: 0.06em;
     text-align: center;
-    margin-bottom: 6px;
-    animation: fadeUp 0.6s 0.1s ease both;
+    overflow-wrap: anywhere;
+    margin-bottom: 4px;
   }
 
-  .name span {
-    color: var(--teal);
-    text-shadow: 0 0 20px var(--teal-glow);
-  }
+  .name span { color: var(--teal); }
 
   .handle {
-    font-size: 13px;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--muted);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     margin-bottom: 12px;
-    animation: fadeUp 0.6s 0.15s ease both;
   }
 
   .bio {
-    font-size: 16px;
+    font-size: 1.0625rem;
     font-weight: 500;
     color: var(--muted);
     text-align: center;
-    line-height: 1.6;
-    margin-bottom: 16px;
-    max-width: 340px;
-    animation: fadeUp 0.6s 0.2s ease both;
+    text-wrap: balance;
+    line-height: 1.5;
+    max-width: 22rem;
   }
 
   .bio strong {
@@ -165,7 +103,6 @@
     font-weight: 600;
   }
 
-  /* Links */
   .links {
     width: 100%;
     display: flex;
@@ -173,75 +110,38 @@
     gap: 12px;
   }
 
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+    margin: 24px 0 0;
+  }
+
   .link-btn {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 16px 20px;
+    padding: 16px;
     background: var(--navy2);
     border: 1px solid var(--border);
     border-radius: 12px;
     text-decoration: none;
     color: var(--white);
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    /* backwards, not both: a forwards fill would override the hover transform */
-    animation: fadeUp 0.6s ease backwards;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
-
-  .link-btn.featured::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-    background: var(--teal);
-    box-shadow: 0 0 10px var(--teal-glow);
-    border-radius: 3px 0 0 3px;
-  }
-
-  .link-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--teal-dim), transparent);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .link-btn:hover {
-    border-color: var(--teal);
-    transform: translateX(4px);
-    box-shadow: 0 0 20px var(--teal-glow);
-  }
-
-  .link-btn:hover::after { opacity: 1; }
-
-  .link-btn:focus-visible {
-    outline: 2px solid var(--white);
-    outline-offset: 3px;
-  }
-
-  /* Section labels are children of .links too, so links sit at 2, 3, 5, 7, 8 */
-  .link-btn:nth-child(2) { animation-delay: 0.3s; }
-  .link-btn:nth-child(3) { animation-delay: 0.38s; }
-  .link-btn:nth-child(5) { animation-delay: 0.46s; }
-  .link-btn:nth-child(7) { animation-delay: 0.54s; }
-  .link-btn:nth-child(8) { animation-delay: 0.62s; }
 
   .link-icon {
     width: 40px;
     height: 40px;
     border-radius: 10px;
     background: var(--navy3);
-    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--teal);
     flex-shrink: 0;
-    position: relative;
-    z-index: 1;
   }
 
   .link-icon svg {
@@ -257,107 +157,94 @@
 
   .link-info {
     flex: 1;
-    position: relative;
-    z-index: 1;
-  }
-
-  .link-label {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 2px;
-    opacity: 0.8;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .link-title {
-    font-size: 17px;
+    font-size: 1.125rem;
     font-weight: 600;
-    color: var(--white);
     line-height: 1.2;
   }
 
-  .link-arrow {
-    font-size: 16px;
-    color: var(--teal);
-    opacity: 0.6;
-    transition: all 0.2s ease;
-    position: relative;
-    z-index: 1;
-  }
-
-  .link-btn:hover .link-arrow {
-    opacity: 1;
-    transform: translateX(3px);
-  }
-
-  /* Section labels */
-  .section-label {
-    width: 100%;
-    font-family: 'Orbitron', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--teal);
-    opacity: 0.85;
-    margin: 20px 0 10px;
-    padding-left: 4px;
-    animation: fadeUp 0.6s 0.28s ease both;
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 48px;
-    text-align: center;
-    animation: fadeUp 0.6s 0.7s ease both;
-  }
-
-  .footer-tag {
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--teal);
-    opacity: 0.8;
-  }
-
-  .footer-sub {
-    font-size: 12px;
+  .link-detail {
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--muted);
-    margin-top: 4px;
-    opacity: 1;
+    margin-top: 2px;
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+  .link-arrow {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
   }
 
-  /* Highlight button (featured) */
+  /* Study guide: the page's main action */
   .link-btn.featured {
-    border-color: rgba(0, 245, 196, 0.4);
-    background: linear-gradient(135deg, rgba(0,245,196,0.08), var(--navy2));
+    flex-wrap: wrap;
+    padding: 20px;
+    background: #0B2A33;
+    border-color: rgba(0, 245, 196, 0.5);
   }
 
-  .link-btn.featured:hover {
+  .featured .link-title { font-size: 1.5rem; }
+
+  .link-cta {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.2s ease;
+  }
+
+  .link-cta .link-arrow { stroke: currentColor; }
+
+  @media (hover: hover) {
+    .link-btn:hover { border-color: var(--teal); background: var(--navy3); }
+    .link-btn.featured:hover { background: #0D323C; }
+    .link-btn:hover .link-cta { background: #6FFBDF; }
+    .link-btn:hover .link-arrow { transform: translateX(3px); }
+  }
+
+  .link-btn:active {
+    background: var(--navy3);
     border-color: var(--teal);
+    transform: scale(0.98);
   }
 
-  /* Glitch effect on name */
-  .name:hover {
-    /* Keep fadeUp listed so it doesn't restart when the pointer leaves */
-    animation: fadeUp 0.6s 0.1s ease both, glitch 0.3s ease;
+  .link-btn:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
   }
 
-  @keyframes glitch {
-    0% { transform: translate(0); }
-    20% { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
-    40% { transform: translate(2px, -1px); }
-    60% { transform: translate(-1px, 2px); filter: hue-rotate(-90deg); }
-    80% { transform: translate(1px, -2px); }
-    100% { transform: translate(0); filter: none; }
+  .footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Narrow or heavily zoomed screens */
+  @media (max-width: 280px) {
+    .page { padding-inline: 12px; }
+    .link-btn, .link-btn.featured { padding: 12px; gap: 10px; }
+    .link-btn > .link-arrow { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -370,13 +257,11 @@
 </head>
 <body>
 
-<div class="page">
+<main class="page">
 
-  <div class="avatar-wrap">
-    <div class="avatar-ring" aria-hidden="true">SS</div>
-  </div>
+  <div class="avatar" aria-hidden="true">SS</div>
 
-  <h1 class="name">SPLASH<span>STORY</span></h1>
+  <h1 class="name">SPLASH<wbr><span>STORY</span></h1>
   <p class="handle">@splashstory0</p>
   <p class="bio">
     <strong>Certified Pharmacy Tech (CPhT)</strong> helping future techs pass the PTCB.<br>
@@ -385,65 +270,62 @@
 
   <div class="links">
 
-    <h2 class="section-label"><span aria-hidden="true">📚</span> Study Resources</h2>
+    <h2 class="section-label">Study Resources</h2>
 
-    <a href="https://ballilife.gumroad.com/l/ptcb2027" target="_blank" rel="noopener" class="link-btn featured">
+    <a href="https://ballilife.gumroad.com/l/ptcb2027" class="link-btn featured">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6C9.2 4.700 6.700 4 4 4c-.7 0-1.400.05-2 .15V18.650c.6-.1 1.300-.15 2-.15 2.700 0 5.200.7 7 2zM13 6v14.500c1.800-1.300 4.300-2 7-2 .7 0 1.400.05 2 .15V4.150C21.400 4.050 20.700 4 20 4c-2.700 0-5.200.7-7 2z"/></svg></div>
       <div class="link-info">
-        <div class="link-label">New</div>
         <div class="link-title">PTCB Exam Study Guide</div>
+        <div class="link-detail">New, on Gumroad</div>
       </div>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <div class="link-cta">Get the guide <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     </a>
 
-    <a href="https://www.tiktok.com/@pharmtechhelp" target="_blank" rel="noopener" class="link-btn">
+    <a href="https://www.tiktok.com/@pharmtechhelp" class="link-btn">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
       <div class="link-info">
-        <div class="link-label">TikTok</div>
-        <div class="link-title">@Pharmtechhelp</div>
+        <div class="link-title">Pharmacy tech help on TikTok</div>
+        <div class="link-detail">@pharmtechhelp</div>
       </div>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <h2 class="section-label"><span aria-hidden="true">🎮</span> Gaming</h2>
+    <h2 class="section-label">Gaming</h2>
 
-    <a href="https://www.youtube.com/@splashstory0" target="_blank" rel="noopener" class="link-btn">
+    <a href="https://www.youtube.com/@splashstory0" class="link-btn">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
       <div class="link-info">
-        <div class="link-label">YouTube</div>
         <div class="link-title">SplashStory Gaming</div>
+        <div class="link-detail">YouTube</div>
       </div>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <h2 class="section-label"><span aria-hidden="true">💼</span> Work With Me</h2>
+    <h2 class="section-label">Work With Me</h2>
 
-    <a href="https://www.upwork.com/freelancers/~01d44cc849b9b53b2f?mp_source=share" target="_blank" rel="noopener" class="link-btn">
+    <a href="https://www.upwork.com/freelancers/~01d44cc849b9b53b2f?mp_source=share" class="link-btn">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></div>
       <div class="link-info">
-        <div class="link-label">Upwork</div>
         <div class="link-title">Hire Me — Web Dev &amp; Healthcare Apps</div>
+        <div class="link-detail">Upwork</div>
       </div>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <a href="https://www.fiverr.com/s/Zmbbrbm" target="_blank" rel="noopener" class="link-btn">
+    <a href="https://www.fiverr.com/s/Zmbbrbm" class="link-btn">
       <div class="link-icon" aria-hidden="true"><svg class="wide" viewBox="0 0 24 24"><path d="M23.004 15.588a.995.995 0 1 0 .002-1.99.995.995 0 0 0-.002 1.99zm-.996-3.705h-.85c-.546 0-.84.41-.84 1.092v2.466h-1.61v-3.558h-.684c-.547 0-.84.41-.84 1.092v2.466h-1.61v-4.874h1.61v.74c.264-.574.626-.74 1.163-.74h1.972v.74c.264-.574.625-.74 1.162-.74h.527v1.316zm-6.786 1.501h-3.359c.088.546.43.858 1.006.858.43 0 .732-.175.83-.487l1.425.4c-.351.848-1.22 1.364-2.255 1.364-1.748 0-2.549-1.355-2.549-2.515 0-1.14.703-2.505 2.45-2.505 1.856 0 2.471 1.384 2.471 2.408 0 .224-.01.37-.02.477zm-1.562-.945c-.04-.42-.342-.81-.889-.81-.508 0-.81.225-.908.81h1.797zM7.508 15.44h1.416l1.767-4.874h-1.62l-.86 2.837-.878-2.837H5.72l1.787 4.874zm-6.6 0H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908v3.558z"/></svg></div>
       <div class="link-info">
-        <div class="link-label">Fiverr</div>
         <div class="link-title">Order a Gig</div>
+        <div class="link-detail">Fiverr</div>
       </div>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
   </div>
 
-  <div class="footer">
-    <div class="footer-tag">SPLASHSTORY</div>
-    <div class="footer-sub">Chicago, IL</div>
-  </div>
+  <footer class="footer">Chicago, IL</footer>
 
-</div>
+</main>
 
 </body>
 </html>
