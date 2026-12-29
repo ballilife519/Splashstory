@@ -80,23 +80,6 @@
     margin: 0 auto;
   }
 
-  /* Scan line effect */
-  .scanline {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--teal), transparent);
-    opacity: 0.6;
-    animation: scan 4s linear infinite;
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  @keyframes scan {
-    from { top: 0; opacity: 0.6; }
-    to { top: 100vh; opacity: 0; }
-  }
-
   /* Avatar */
   .avatar-wrap {
     position: relative;
@@ -139,24 +122,6 @@
     to { transform: rotate(360deg); }
   }
 
-  .status-dot {
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    width: 14px;
-    height: 14px;
-    background: var(--teal);
-    border-radius: 50%;
-    border: 2px solid var(--navy);
-    box-shadow: 0 0 8px var(--teal);
-    animation: pulse 2s ease infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.3); opacity: 0.7; }
-  }
-
   /* Name */
   .name {
     font-family: 'Orbitron', monospace;
@@ -185,44 +150,19 @@
   }
 
   .bio {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--muted);
     text-align: center;
     line-height: 1.6;
-    margin-bottom: 32px;
-    max-width: 320px;
+    margin-bottom: 16px;
+    max-width: 340px;
     animation: fadeUp 0.6s 0.2s ease both;
   }
 
   .bio strong {
     color: var(--teal);
     font-weight: 600;
-  }
-
-  /* Divider */
-  .divider {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    animation: fadeUp 0.6s 0.25s ease both;
-  }
-
-  .divider-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-  }
-
-  .divider-text {
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--teal);
-    opacity: 0.85;
   }
 
   /* Links */
@@ -250,11 +190,11 @@
     animation: fadeUp 0.6s ease backwards;
   }
 
-  .link-btn::before {
+  .link-btn.featured::before {
     content: '';
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    width: 3px;
+    width: 4px;
     background: var(--teal);
     box-shadow: 0 0 10px var(--teal-glow);
     border-radius: 3px 0 0 3px;
@@ -272,10 +212,15 @@
   .link-btn:hover {
     border-color: var(--teal);
     transform: translateX(4px);
-    box-shadow: 0 0 20px var(--teal-glow), -4px 0 0 var(--teal);
+    box-shadow: 0 0 20px var(--teal-glow);
   }
 
   .link-btn:hover::after { opacity: 1; }
+
+  .link-btn:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+  }
 
   /* Section labels are children of .links too, so links sit at 2, 3, 5, 7, 8 */
   .link-btn:nth-child(2) { animation-delay: 0.3s; }
@@ -293,10 +238,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    color: var(--teal);
     flex-shrink: 0;
     position: relative;
     z-index: 1;
+  }
+
+  .link-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .link-icon svg.wide {
+    width: 32px;
+    height: 32px;
   }
 
   .link-info {
@@ -306,7 +262,7 @@
   }
 
   .link-label {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -316,7 +272,7 @@
   }
 
   .link-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--white);
     line-height: 1.2;
@@ -340,7 +296,7 @@
   .section-label {
     width: 100%;
     font-family: 'Orbitron', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -389,10 +345,6 @@
     border-color: var(--teal);
   }
 
-  .link-btn.featured::before {
-    width: 4px;
-  }
-
   /* Glitch effect on name */
   .name:hover {
     /* Keep fadeUp listed so it doesn't restart when the pointer leaves */
@@ -407,17 +359,21 @@
     80% { transform: translate(1px, -2px); }
     100% { transform: translate(0); filter: none; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="scanline"></div>
-
 <div class="page">
 
   <div class="avatar-wrap">
-    <div class="avatar-ring">SS</div>
-    <div class="status-dot"></div>
+    <div class="avatar-ring" aria-hidden="true">SS</div>
   </div>
 
   <h1 class="name">SPLASH<span>STORY</span></h1>
@@ -427,69 +383,63 @@
     Also: anime and open-world games.
   </p>
 
-  <div class="divider">
-    <div class="divider-line"></div>
-    <span class="divider-text">Links</span>
-    <div class="divider-line"></div>
-  </div>
-
   <div class="links">
 
-    <span class="section-label">📚 Study Resources</span>
+    <h2 class="section-label"><span aria-hidden="true">📚</span> Study Resources</h2>
 
-    <a href="https://ballilife.gumroad.com/l/ptcb2027" target="_blank" class="link-btn featured">
-      <div class="link-icon">📗</div>
+    <a href="https://ballilife.gumroad.com/l/ptcb2027" target="_blank" rel="noopener" class="link-btn featured">
+      <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6C9.2 4.700 6.700 4 4 4c-.7 0-1.400.05-2 .15V18.650c.6-.1 1.300-.15 2-.15 2.700 0 5.200.7 7 2zM13 6v14.500c1.800-1.300 4.300-2 7-2 .7 0 1.400.05 2 .15V4.150C21.400 4.050 20.700 4 20 4c-2.700 0-5.200.7-7 2z"/></svg></div>
       <div class="link-info">
         <div class="link-label">New</div>
         <div class="link-title">PTCB Exam Study Guide</div>
       </div>
-      <span class="link-arrow">→</span>
+      <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <a href="https://www.tiktok.com/@pharmtechhelp" target="_blank" class="link-btn">
-      <div class="link-icon">🎵</div>
+    <a href="https://www.tiktok.com/@pharmtechhelp" target="_blank" rel="noopener" class="link-btn">
+      <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
       <div class="link-info">
         <div class="link-label">TikTok</div>
         <div class="link-title">@Pharmtechhelp</div>
       </div>
-      <span class="link-arrow">→</span>
+      <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <span class="section-label">🎮 Gaming</span>
+    <h2 class="section-label"><span aria-hidden="true">🎮</span> Gaming</h2>
 
-    <a href="https://www.youtube.com/@splashstory0" target="_blank" class="link-btn">
-      <div class="link-icon">▶️</div>
+    <a href="https://www.youtube.com/@splashstory0" target="_blank" rel="noopener" class="link-btn">
+      <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
       <div class="link-info">
         <div class="link-label">YouTube</div>
         <div class="link-title">SplashStory Gaming</div>
       </div>
-      <span class="link-arrow">→</span>
+      <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <span class="section-label">💼 Work With Me</span>
+    <h2 class="section-label"><span aria-hidden="true">💼</span> Work With Me</h2>
 
-    <a href="https://www.upwork.com/freelancers/~01d44cc849b9b53b2f?mp_source=share" target="_blank" class="link-btn">
-      <div class="link-icon">💻</div>
+    <a href="https://www.upwork.com/freelancers/~01d44cc849b9b53b2f?mp_source=share" target="_blank" rel="noopener" class="link-btn">
+      <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></div>
       <div class="link-info">
         <div class="link-label">Upwork</div>
-        <div class="link-title">Hire Me — Web Dev & Healthcare Apps</div>
+        <div class="link-title">Hire Me — Web Dev &amp; Healthcare Apps</div>
       </div>
-      <span class="link-arrow">→</span>
+      <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <a href="https://www.fiverr.com/s/Zmbbrbm" target="_blank" class="link-btn">
-      <div class="link-icon">🛒</div>
+    <a href="https://www.fiverr.com/s/Zmbbrbm" target="_blank" rel="noopener" class="link-btn">
+      <div class="link-icon" aria-hidden="true"><svg class="wide" viewBox="0 0 24 24"><path d="M23.004 15.588a.995.995 0 1 0 .002-1.99.995.995 0 0 0-.002 1.99zm-.996-3.705h-.85c-.546 0-.84.41-.84 1.092v2.466h-1.61v-3.558h-.684c-.547 0-.84.41-.84 1.092v2.466h-1.61v-4.874h1.61v.74c.264-.574.626-.74 1.163-.74h1.972v.74c.264-.574.625-.74 1.162-.74h.527v1.316zm-6.786 1.501h-3.359c.088.546.43.858 1.006.858.43 0 .732-.175.83-.487l1.425.4c-.351.848-1.22 1.364-2.255 1.364-1.748 0-2.549-1.355-2.549-2.515 0-1.14.703-2.505 2.45-2.505 1.856 0 2.471 1.384 2.471 2.408 0 .224-.01.37-.02.477zm-1.562-.945c-.04-.42-.342-.81-.889-.81-.508 0-.81.225-.908.81h1.797zM7.508 15.44h1.416l1.767-4.874h-1.62l-.86 2.837-.878-2.837H5.72l1.787 4.874zm-6.6 0H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908v3.558z"/></svg></div>
       <div class="link-info">
         <div class="link-label">Fiverr</div>
         <div class="link-title">Order a Gig</div>
       </div>
-      <span class="link-arrow">→</span>
+      <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
   </div>
 
   <div class="footer">
-    <div class="footer-tag">SPLASHSTORY // 2026</div>
+    <div class="footer-tag">SPLASHSTORY</div>
     <div class="footer-sub">Chicago, IL</div>
   </div>
 
