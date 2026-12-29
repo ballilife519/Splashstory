@@ -10,7 +10,12 @@
 <meta property="og:site_name" content="SplashStory">
 <meta property="og:title" content="SplashStory | PTCB study help and gaming">
 <meta property="og:description" content="Certified Pharmacy Tech (CPhT) helping future techs pass the PTCB. Also: anime and open-world games.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ballilife519.github.io/Splashstory/">
+<meta property="og:image" content="https://ballilife519.github.io/Splashstory/ptcb-guide-2027.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="PTCB Exam Study Guide, 2027 Edition: top 60 drugs, DEA rules, sig codes, pharmacy math and 30 practice questions">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050E1A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='16' fill='%2300F5C4'%3ESS%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +46,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 40px 20px 48px;
+    padding: 24px 20px 48px;
     max-width: 480px;
     margin: 0 auto;
     animation: arrive 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -53,8 +58,8 @@
 
   /* Swap the initials for an <img> when there is a photo or channel avatar */
   .avatar {
-    width: 80px;
-    height: 80px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     background: var(--navy3);
     border: 1px solid var(--border);
@@ -62,10 +67,10 @@
     align-items: center;
     justify-content: center;
     font-family: 'Orbitron', sans-serif;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 900;
     color: var(--teal);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .name {
@@ -189,9 +194,18 @@
   /* Study guide: the page's main action */
   .link-btn.featured {
     flex-wrap: wrap;
-    padding: 20px;
+    padding: 16px;
     background: #0B2A33;
     border-color: rgba(0, 245, 196, 0.5);
+  }
+
+  .guide-cover {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    border-radius: 8px;
   }
 
   .featured .link-title { font-size: 1.5rem; }
@@ -281,13 +295,13 @@
     <h2 class="section-label">Study Resources</h2>
 
     <a href="https://ballilife.gumroad.com/l/ptcb2027" class="link-btn featured">
-      <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6C9.2 4.700 6.700 4 4 4c-.7 0-1.400.05-2 .15V18.650c.6-.1 1.300-.15 2-.15 2.700 0 5.200.7 7 2zM13 6v14.500c1.800-1.300 4.300-2 7-2 .7 0 1.400.05 2 .15V4.150C21.400 4.050 20.700 4 20 4c-2.700 0-5.200.7-7 2z"/></svg></div>
+      <img class="guide-cover" src="ptcb-guide-2027.jpg" width="1280" height="720" alt="">
       <div class="link-info">
         <div class="link-title">PTCB Exam Study Guide</div>
-        <div class="link-detail">2027 Edition, on Gumroad</div>
+        <div class="link-detail">2027 Edition, $14 on Gumroad</div>
       </div>
-      <p class="link-pitch">Updated for the PTCB exam outline that took effect January 2026.</p>
-      <div class="link-cta">Get the guide for $14 <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <p class="link-pitch">Top 60 drugs, DEA rules, sig codes, pharmacy math and 30 practice questions with answers. Covers the 2026 exam outline.</p>
+      <div class="link-cta">Get the guide <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     </a>
 
     <a href="https://www.tiktok.com/@pharmtechhelp" class="link-btn">
