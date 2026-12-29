@@ -114,7 +114,7 @@
 
   .handle {
     font-size: 1rem;
-    color: var(--muted);
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 
@@ -127,7 +127,7 @@
   }
 
   .bio strong {
-    color: var(--teal);
+    color: var(--white);
     font-weight: 600;
   }
 
@@ -139,6 +139,13 @@
   }
 
   .pair { display: grid; gap: 12px; }
+
+  .sections .section-label { margin: 12px 0 12px; }
+  .sections section + section .section-label { margin-top: 32px; }
+
+  .keep { white-space: nowrap; }
+
+  .help { color: var(--muted); font-size: 1rem; line-height: 1.4; }
 
   .section-label {
     font-family: 'Orbitron', sans-serif;
@@ -271,6 +278,8 @@
     .link-btn.featured:hover { background: #0D323C; }
     .link-btn:hover .link-cta { background: #6FFBDF; }
     .link-btn:hover .link-arrow { transform: translate(2px, -2px); }
+    .link-btn.here:hover .link-arrow { transform: translateX(3px); }
+    .contact:hover { color: #6FFBDF; }
   }
 
   .link-btn:active {
@@ -294,6 +303,24 @@
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--muted);
+  }
+
+  .contact {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--teal);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact:active { color: var(--white); }
+
+  .contact:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: -5px;
+    border-radius: 6px;
   }
 
   @media (max-width: 280px) {
@@ -325,7 +352,8 @@
     }
     .guide-cover { grid-row: 1 / -1; align-self: center; }
     .pair { grid-template-columns: 1fr 1fr; }
-    .links > .link-btn:not(.featured) { width: calc(50% - 6px); }
+    .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sections section + section .section-label { margin-top: 12px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -356,22 +384,22 @@
 
     <h2 class="section-label">Study resources</h2>
 
-    <a href="https://ballilife.gumroad.com/l/ptcb2027" class="link-btn featured" aria-labelledby="guide-title guide-detail guide-cta" aria-describedby="guide-pitch">
-      <img class="guide-cover" src="ptcb-guide-2027.jpg" width="1280" height="720" alt="">
+    <a href="https://ballilife.gumroad.com/l/ptcb2027" class="link-btn featured" aria-labelledby="guide-title guide-detail guide-cta" aria-describedby="guide-pitch guide-cover">
+      <img class="guide-cover" id="guide-cover" src="ptcb-guide-2027.jpg" width="1280" height="720" alt="Topics: top 60 drugs, DEA rules, recalls and the drug supply chain law (DSCSA), sig codes and pharmacy math.">
       <div class="link-info">
         <h3 class="link-title" id="guide-title">PTCB Exam Study Guide</h3>
-        <div class="link-detail" id="guide-detail">2027 Edition, 23-page PDF on Gumroad</div>
+        <div class="link-detail" id="guide-detail">2027 Edition, <span class="keep">23-page</span> PDF on Gumroad</div>
       </div>
-      <p class="link-pitch" id="guide-pitch">Covers the current PTCB exam outline (since January 2026): top 60 drugs, DEA rules, recalls, DSCSA, sig codes, math, 30 explained practice questions and a cheat sheet.</p>
+      <p class="link-pitch" id="guide-pitch">The PTCB exam changed in January 2026. Testing in 2027? This covers what's on it now, plus 30 explained practice questions and a cheat sheet.</p>
       <div class="link-cta" id="guide-cta"><span>Get the guide, <span class="cta-end">$14 <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span></div>
     </a>
 
     <div class="pair">
-    <a href="ptcb-guide-sample.png" class="link-btn">
+    <a href="sample.html" class="link-btn here">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.500zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></div>
       <div class="link-info">
         <div class="link-title">See a sample page</div>
-        <div class="link-detail">Exam changes and a 4-week plan</div>
+        <div class="link-detail">Exam changes and a <span class="keep">4-week</span> plan</div>
       </div>
       <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
@@ -386,6 +414,10 @@
     </a>
     </div>
 
+    <p class="help">Questions about the guide?<br><a class="contact" href="mailto:pharmtechhelp.ptcb@gmail.com?subject=PTCB%20study%20guide%20question">pharmtechhelp.ptcb<wbr>@gmail.com</a></p>
+
+    <div class="sections">
+    <section>
     <h2 class="section-label">Gaming</h2>
 
     <a href="https://www.youtube.com/@splashstory0" class="link-btn">
@@ -396,27 +428,20 @@
       </div>
       <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
     </a>
+    </section>
 
+    <section>
     <h2 class="section-label">Work with me</h2>
 
-    <div class="pair">
     <a href="https://www.upwork.com/freelancers/~01d44cc849b9b53b2f?mp_source=share" class="link-btn">
       <div class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></div>
       <div class="link-info">
         <div class="link-title">Web and healthcare apps</div>
-        <div class="link-detail">Hire me on Upwork</div>
+        <div class="link-detail">Hire me to build one on Upwork</div>
       </div>
       <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
     </a>
-
-    <a href="https://www.fiverr.com/s/Zmbbrbm" class="link-btn">
-      <div class="link-icon" aria-hidden="true"><svg class="wide" viewBox="0 0 24 24"><path d="M23.004 15.588a.995.995 0 1 0 .002-1.99.995.995 0 0 0-.002 1.99zm-.996-3.705h-.85c-.546 0-.84.41-.84 1.092v2.466h-1.61v-3.558h-.684c-.547 0-.84.41-.84 1.092v2.466h-1.61v-4.874h1.61v.74c.264-.574.626-.74 1.163-.74h1.972v.74c.264-.574.625-.74 1.162-.74h.527v1.316zm-6.786 1.501h-3.359c.088.546.43.858 1.006.858.43 0 .732-.175.83-.487l1.425.4c-.351.848-1.22 1.364-2.255 1.364-1.748 0-2.549-1.355-2.549-2.515 0-1.14.703-2.505 2.45-2.505 1.856 0 2.471 1.384 2.471 2.408 0 .224-.01.37-.02.477zm-1.562-.945c-.04-.42-.342-.81-.889-.81-.508 0-.81.225-.908.81h1.797zM7.508 15.44h1.416l1.767-4.874h-1.62l-.86 2.837-.878-2.837H5.72l1.787 4.874zm-6.6 0H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908v3.558z"/></svg></div>
-      <div class="link-info">
-        <div class="link-title">Gaming PC and Windows fixes</div>
-        <div class="link-detail">Order on Fiverr</div>
-      </div>
-      <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-    </a>
+    </section>
     </div>
 
   </div>
