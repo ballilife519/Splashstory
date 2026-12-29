@@ -56,21 +56,15 @@
     from { opacity: 0; transform: translateY(16px); }
   }
 
-  /* Swap the initials for an <img> when there is a photo or channel avatar */
   .avatar {
-    width: 64px;
-    height: 64px;
+    display: block;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     background: var(--navy3);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--teal);
-    margin-bottom: 12px;
+    border: 2px solid var(--teal);
+    object-fit: cover;
+    margin-bottom: 8px;
   }
 
   .name {
@@ -281,7 +275,7 @@
 
 <main class="page">
 
-  <div class="avatar" aria-hidden="true">SS</div>
+  <img class="avatar" src="avatar.jpg" width="72" height="72" alt="Anime-style portrait of the creator of SplashStory">
 
   <h1 class="name">SPLASH<wbr><span>STORY</span></h1>
   <p class="handle">@splashstory0</p>
