@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service request form</title>
+<meta name="claude:search" content="A two-page service request form for a made-up handyman business. Page one collects contact and job details, page two shows a summary to check, edit and send. Blue and white with a drawing of a red work van. Also called a booking form, quote request or intake form demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#17479e;--deep:#0f2f6b;--red:#c8321f;--ink:#14213a;--mute:#53617a;--line:#8492aa;--sky:#cfe5fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sky)}
+.top{max-width:1040px;margin:auto;padding:24px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.top>div{padding-bottom:28px}
+.brand{font-weight:700;color:var(--blue);margin:0 0 14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h1:focus{outline:0}
+.top p:last-child{margin:0;max-width:36ch}
+svg{display:block;width:100%;height:auto}
+main{max-width:1040px;margin:auto;padding:28px 20px 56px}
+h2{font-size:22px;line-height:1.2;margin:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+form>*{grid-column:span 2}form>.half{grid-column:span 1}
+form h2:not(:first-child){margin-top:16px}
+label,legend{display:block;font-weight:500;margin-bottom:6px;padding:0}
+small{font-size:14px;font-weight:400;color:var(--mute)}
+fieldset{border:0;margin:0;padding:0}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick label{margin:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.pick input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--blue)}
+.pick label:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.pick label:has(:checked) input{accent-color:#fff}
+:is(input,select,textarea,button,a):focus-visible,.pick label:has(:focus-visible){outline:3px solid #f2a900;outline-offset:2px}
+[aria-invalid=true]{border:2px solid var(--red)}
+.err{color:var(--red);font-weight:500;font-size:15px;margin:6px 0 0}
+.err:empty{display:none}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:8px}
+.go{background:var(--red);color:#fff;border:0;font-weight:700;font-size:17px;padding:13px 26px}
+.go:hover{background:#a82717}
+.link{background:none;border:0;color:var(--blue);font-weight:500;text-decoration:underline;padding:0 8px}
+.group{border-bottom:1px solid #cdd5e2;padding-bottom:18px;margin-bottom:22px}
+.group>div{display:flex;justify-content:space-between;align-items:center}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 20px;margin:4px 0 0}
+dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.demo{color:var(--mute);font-size:14px;margin:24px 0 0}
+[hidden]{display:none!important}
+@media(max-width:640px){
+.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div{padding-bottom:14px}svg{max-width:300px;margin-left:auto}
+.pick{grid-template-columns:repeat(2,minmax(0,1fr))}form>.half{grid-column:span 2}
+dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}.go{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div><p class="brand">Maple Street Handyman</p><h1 id="title" tabindex="-1">Tell us what needs fixing</h1><p id="intro">Two short steps. You can check everything before you send it.</p></div>
+<svg viewBox="0 0 440 190" aria-hidden="true">
+<path d="M0 178h440v12H0z" fill="#0f2f6b"/>
+<path d="M70 44h196q12 0 12 12v100H58V56q0-12 12-12z" fill="#c8321f"/>
+<path d="M278 66h52q12 0 19 10l27 38 20 8q8 4 8 12v22H278z" fill="#c8321f"/>
+<path d="M58 134h346v22H58z" fill="#93200f"/>
+<path d="M294 80h34q6 0 10 6l20 30h-64z" fill="#eaf5ff"/><path d="M294 80h16l-10 36h-6z" fill="#fff"/>
+<path d="M66 36h200" stroke="#14213a" stroke-width="5"/><path d="M84 36v8M246 36v8" stroke="#14213a" stroke-width="5"/>
+<path d="M54 24h226M54 33h226M74 24v9M104 24v9M134 24v9M164 24v9M194 24v9M224 24v9M254 24v9" stroke="#f2a900" stroke-width="4"/>
+<path d="M118 116l44-44" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+<path d="M158 58a20 20 0 1 0 20 20l-13 2-9-9z" fill="#fff"/>
+<path d="M392 128h12v12h-12z" fill="#ffe08a"/><path d="M398 152h12v8h-12zM50 150h12v10H50z" fill="#14213a"/>
+<g fill="#14213a"><circle cx="120" cy="156" r="25"/><circle cx="336" cy="156" r="25"/></g><g fill="#c9d3e2"><circle cx="120" cy="156" r="11"/><circle cx="336" cy="156" r="11"/></g>
+</svg></div></header>
+<main>
+<form id="form" novalidate>
+<h2>How we reach you</h2>
+<div class="half"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div class="half"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required></div>
+<div class="half"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div class="half"><label for="contact">Best way to reach you</label><select id="contact" name="contact"><option>Text message</option><option>Email</option><option>Phone call</option></select></div>
+<div><label for="address">Address for the job</label><input id="address" name="address" autocomplete="street-address" maxlength="160" required></div>
+<h2>What you need done</h2>
+<fieldset id="service" aria-describedby="service-err"><legend>Type of work</legend><div class="pick" id="picks"></div></fieldset>
+<div><label for="details">Describe the job</label><textarea id="details" name="details" maxlength="1000" required></textarea></div>
+<div class="half"><label for="date">Preferred date <small>(optional)</small></label><input id="date" name="date" type="date"></div>
+<div class="half"><label for="time">Time of day</label><select id="time" name="time"><option>Any time</option><option>Morning, 8 to 12</option><option>Afternoon, 12 to 5</option></select></div>
+<div><button class="go">Review my request</button></div>
+</form>
+<section id="summary" hidden>
+<div id="groups"></div>
+<div class="acts"><button class="go" id="send" type="button">Send request</button></div>
+</section>
+<section id="done" hidden><p>In a live version, the business would now have this request.</p><div class="acts"><button class="go" id="again" type="button">Start a new request</button></div></section>
+<p class="demo">Sample app for a made-up business. Nothing you type is sent anywhere. It stays in this browser tab.</p>
+</main>
+<script>{
+const $=id=>document.getElementById(id),form=$('form'),KEY='service-request';
+const services=['Repairs','Painting','Plumbing','Electrical','Assembly','Something else'];
+$('picks').innerHTML=services.map((s,i)=>`<label><input type="radio" name="service" id="service-${i}" value="${s}" required>${s}</label>`).join('');
+const groups=[
+ ['Your details','name',{name:'Name',phone:'Phone',email:'Email',contact:'Best way to reach you',address:'Address'}],
+ ['The job','service-0',{service:'Type of work',details:'Description',date:'Preferred date',time:'Time of day'}]];
+const names=groups.flatMap(g=>Object.keys(g[2]));
+
+// One message line under each field
+for(const n of names){const p=document.createElement('p');p.className='err';p.id=n+'-err';
+ (n==='service'?$('service'):$(n).parentElement).append(p);if(n!=='service')$(n).setAttribute('aria-describedby',p.id)}
+
+const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const read=()=>{const d=new FormData(form);return Object.fromEntries(names.map(n=>[n,(d.get(n)||'').trim()]))};
+const digits=v=>v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+const checks={
+ name:v=>v?'':'Enter your name.',
+ phone:v=>digits(v).length===10?'':'Enter a 10-digit phone number, like 312-555-0142.',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Enter an email address, like sam@example.com.',
+ address:v=>v?'':'Enter the address where the work is.',
+ service:v=>v?'':'Choose a type of work.',
+ details:v=>v?'':'Tell us a little about the job.',
+ date:v=>$('date').validity.badInput?'Enter the full date, or clear it.':v&&v<today()?'Choose today or a later date.':''};
+const check=n=>{const msg=checks[n]?.(read()[n])||'';$(n+'-err').textContent=msg;
+ if(n!=='service')$(n).setAttribute('aria-invalid',!!msg);return !msg};
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(read()))}catch{}};
+
+form.addEventListener('input',e=>{save();if($(e.target.name+'-err').textContent)check(e.target.name)});
+form.addEventListener('focusout',e=>{const n=e.target.name;if(n&&n!=='service'&&e.target.value)check(n)});
+form.addEventListener('submit',e=>{e.preventDefault();const bad=names.filter(n=>!check(n));
+ if(bad.length)$(bad[0]==='service'?'service-0':bad[0]).focus();else location.hash='summary'});
+
+const show={
+ phone:v=>digits(v).replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'),
+ date:v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'No preference'};
+const el=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;return x};
+const fill=()=>{const v=read();$('groups').replaceChildren(...groups.map(([title,first,rows])=>{
+ const box=el('div',''),head=el('div',''),edit=el('button','Edit'),dl=el('dl','');box.className='group';edit.className='link';edit.type='button';
+ edit.setAttribute('aria-label','Edit '+title.toLowerCase());edit.onclick=()=>{target=first;location.hash=''};
+ head.append(el('h2',title),edit);for(const n in rows)dl.append(el('dt',rows[n]),el('dd',show[n]?show[n](v[n]):v[n]));
+ box.append(head,dl);return box}))};
+
+// The address decides which page shows, so the browser's Back button works
+let target='',sent=false;
+const route=first=>{let page=location.hash==='#summary'?'summary':'form';
+ if(sent)page='done';
+ else if(page==='summary'){const v=read();if(names.some(n=>checks[n]?.(v[n]))){history.replaceState(null,'',location.pathname+location.search);page='form'}}
+ for(const id of ['form','summary','done'])$(id).hidden=id!==page;
+ if(page==='summary')fill();
+ $('title').textContent={form:'Tell us what needs fixing',summary:'Check your request',done:'Request ready to go'}[page];
+ $('intro').textContent={form:'Two short steps. You can check everything before you send it.',summary:'If something is off, edit it. Your answers are kept.',done:'This sample stops here.'}[page];
+ if(first===true)return;
+ scrollTo(0,0);$(target||'title').focus();target=''};
+addEventListener('hashchange',route);
+$('send').onclick=()=>{sent=true;try{sessionStorage.removeItem(KEY)}catch{}route()};
+$('again').onclick=()=>{sent=false;form.reset();names.forEach(n=>{$(n+'-err').textContent='';if(n!=='service')$(n).removeAttribute('aria-invalid')});
+ if(location.hash)location.hash='';else route()};
+
+$('date').min=today();
+try{const old=JSON.parse(sessionStorage.getItem(KEY)||'{}');for(const n of names)if(typeof old[n]==='string'){
+ if(n==='service'){const i=services.indexOf(old[n]);if(i>=0)$('service-'+i).checked=true}else if(old[n])$(n).value=old[n]}}catch{}
+route(true);
+}</script>
+</body>
+</html>
